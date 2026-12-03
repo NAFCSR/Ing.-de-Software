@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, X } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { formatearRut } from '@/lib/validators/rut';
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -37,7 +38,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
       const { data: profileByRut } = await supabase
         .from('profiles')
         .select('email')
-        .eq('rut', emailToUse)
+        .eq('rut', formatearRut(emailToUse))
         .single();
 
       if (!profileByRut?.email) {

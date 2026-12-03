@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { UNIVERSIDADES_CHILE, CARRERAS_DISPONIBLES } from '@/lib/constants/academico';
+import { formatearRut, validarRut } from '@/lib/validators/rut';
 
 interface RegisterModalProps {
   isOpen: boolean;
@@ -26,7 +27,9 @@ export default function StudentRegisterModal({ isOpen, onClose }: RegisterModalP
   if (!isOpen) return null;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const valorActualizado =
+      e.target.name === 'rut' ? formatearRut(e.target.value) : e.target.value;
+    setFormData({ ...formData, [e.target.name]: valorActualizado });
     setError('');
   };
 
@@ -34,6 +37,10 @@ export default function StudentRegisterModal({ isOpen, onClose }: RegisterModalP
     e.preventDefault();
     if (!formData.nombre || !formData.rut || !formData.email || formData.password.length < 6) {
       setError('Completa todos los campos (la contraseña debe tener mínimo 6 caracteres).');
+      return;
+    }
+    if (!validarRut(formData.rut)) {
+      setError('El RUT no es válido. Revisa el dígito verificador.');
       return;
     }
 

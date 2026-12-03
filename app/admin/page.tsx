@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { formatearRut } from '@/lib/validators/rut';
 import Link from 'next/link';
 import {
   Building2,
@@ -140,7 +141,7 @@ export default function AdminPage() {
       const { data: profileByRut } = await supabase
         .from('profiles')
         .select('email')
-        .eq('rut', emailToUse)
+        .eq('rut', formatearRut(emailToUse))
         .single();
 
       if (!profileByRut?.email) {

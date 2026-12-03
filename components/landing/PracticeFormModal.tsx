@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
+import { formatearRut, validarRut } from '@/lib/validators/rut';
 
 interface PracticeFormModalProps {
   isOpen: boolean;
@@ -21,14 +22,10 @@ export default function PracticeFormModal({ isOpen, onClose }: PracticeFormModal
 
   if (!isOpen) return null;
 
-  const validarRut = (rut: string) => {
-    const cleanRut = rut.replace(/^0+|[^0-9kK]/g, '').toUpperCase();
-    return cleanRut.length >= 8;
-  };
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+    const valorActualizado = name === 'rutEmpresa' ? formatearRut(value) : value;
+    setFormData({ ...formData, [name]: valorActualizado });
     if (errors[name]) {
       setErrors({ ...errors, [name]: '' });
     }

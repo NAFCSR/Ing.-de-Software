@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
+import { formatearRut, validarRut } from '@/lib/validators/rut';
 
 interface CompanyModalProps {
   isOpen: boolean;
@@ -25,7 +26,9 @@ export default function CompanyRegisterModal({ isOpen, onClose }: CompanyModalPr
   if (!isOpen) return null;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const valorActualizado =
+      e.target.name === 'rutEmpresa' ? formatearRut(e.target.value) : e.target.value;
+    setFormData({ ...formData, [e.target.name]: valorActualizado });
     setError('');
   };
 
@@ -33,6 +36,10 @@ export default function CompanyRegisterModal({ isOpen, onClose }: CompanyModalPr
     e.preventDefault();
     if (!formData.rutEmpresa || !formData.razonSocial || !formData.email || formData.password.length < 6) {
       setError('Completa los campos obligatorios (contraseña mín. 6 caracteres).');
+      return;
+    }
+    if (!validarRut(formData.rutEmpresa)) {
+      setError('El RUT de la empresa no es válido.');
       return;
     }
 
