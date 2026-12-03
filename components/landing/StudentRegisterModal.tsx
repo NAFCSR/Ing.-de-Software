@@ -55,7 +55,16 @@ export default function StudentRegisterModal({ isOpen, onClose }: RegisterModalP
         }),
       });
 
-      const result = await res.json();
+      const textoRespuesta = await res.text();
+      console.log('Respuesta de /api/register:', res.status, textoRespuesta);
+      let result;
+      try {
+        result = JSON.parse(textoRespuesta);
+      } catch {
+        setLoading(false);
+        setError('El servidor respondió algo inesperado (código ' + res.status + ').');
+        return;
+      }
       setLoading(false);
 
       if (!res.ok) {
